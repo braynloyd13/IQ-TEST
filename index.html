@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMAX Construkt IQ Examination</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark">T</div>
+        <div>
+          <h1>TMAX CONSTRUKT</h1>
+          <p>IQ & Cognitive Ability Examination</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div><span>Time</span><strong id="timer">60:00</strong></div>
+        <div><span>Answered</span><strong id="answeredCount">0/50</strong></div>
+        <div><span>Retakes</span><strong id="retakeCount">0</strong></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcomeScreen" class="panel welcome-panel">
+        <div class="welcome-copy">
+          <span class="eyebrow">TMAX ASSESSMENT PORTAL</span>
+          <h2>IQ & Cognitive Ability Examination</h2>
+          <p>
+            This 50-item assessment covers numerical reasoning, logical reasoning,
+            verbal reasoning, spatial reasoning, and pattern recognition.
+          </p>
+          <div class="notice">
+            <strong>Important:</strong> This is an internal aptitude screening tool
+            and is not a clinical or professionally standardized IQ test.
+          </div>
+        </div>
+
+        <form id="candidateForm" class="candidate-card">
+          <h3>Candidate Information</h3>
+          <label>
+            Full Name
+            <input id="candidateName" type="text" required placeholder="Enter candidate name" />
+          </label>
+          <label>
+            Position Applied For
+            <input id="candidatePosition" type="text" required placeholder="Enter position" />
+          </label>
+          <label>
+            Email or Employee ID
+            <input id="candidateId" type="text" required placeholder="Enter email or ID" />
+          </label>
+          <label class="agreement">
+            <input id="agreement" type="checkbox" required />
+            <span>I understand the exam rules and agree to submit my answers within the time limit.</span>
+          </label>
+          <button class="primary-btn" type="submit">Start Examination</button>
+        </form>
+      </section>
+
+      <section id="examScreen" class="exam-layout hidden">
+        <aside class="sidebar panel">
+          <h3>Question Navigator</h3>
+          <div id="questionGrid" class="question-grid"></div>
+          <div class="legend">
+            <span><i class="dot current"></i>Current</span>
+            <span><i class="dot answered"></i>Answered</span>
+            <span><i class="dot flagged"></i>Flagged</span>
+          </div>
+          <button id="submitExamBtn" class="danger-btn">Submit Examination</button>
+        </aside>
+
+        <section class="question-area panel">
+          <div class="question-meta">
+            <span id="categoryBadge">Logical Reasoning</span>
+            <button id="flagBtn" class="flag-btn">☆ Flag Question</button>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p id="questionNumber" class="question-number">Question 1 of 50</p>
+          <h2 id="questionText"></h2>
+          <div id="visualArea" class="visual-area hidden"></div>
+          <div id="choices" class="choices"></div>
+          <div class="exam-actions">
+            <button id="prevBtn" class="secondary-btn">Previous</button>
+            <button id="clearBtn" class="ghost-btn">Clear Answer</button>
+            <button id="nextBtn" class="primary-btn">Next</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="resultScreen" class="panel result-panel hidden">
+        <div class="result-hero">
+          <span class="eyebrow">EXAMINATION COMPLETE</span>
+          <h2 id="resultName">Candidate Result</h2>
+          <div class="score-ring">
+            <strong id="scorePercent">0%</strong>
+            <span id="scoreRaw">0 / 50</span>
+          </div>
+          <h3 id="performanceLabel">Performance Level</h3>
+          <p id="performanceMessage"></p>
+          <div class="iq-summary">
+            <div><span>Estimated IQ Score</span><strong id="iqScore">—</strong></div>
+            <div><span>IQ Range</span><strong id="iqRange">—</strong></div>
+          </div>
+          <p class="iq-disclaimer">Estimated from this internal 50-item screening exam only. It is not a standardized or clinical IQ result.</p>
+        </div>
+
+        <div class="result-grid">
+          <div class="metric-card"><span>Correct</span><strong id="correctMetric">0</strong></div>
+          <div class="metric-card"><span>Incorrect</span><strong id="incorrectMetric">0</strong></div>
+          <div class="metric-card"><span>Unanswered</span><strong id="unansweredMetric">0</strong></div>
+          <div class="metric-card"><span>Time Used</span><strong id="timeUsedMetric">00:00</strong></div>
+        </div>
+
+        <div class="category-results">
+          <h3>Category Breakdown</h3>
+          <div id="categoryBreakdown"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="reviewBtn" class="secondary-btn">Review Answers</button>
+          <button id="printBtn" class="ghost-btn">Print Result</button>
+          <button id="retakeBtn" class="primary-btn">Retake Exam</button>
+        </div>
+      </section>
+
+      <section id="reviewScreen" class="panel review-panel hidden">
+        <div class="review-header">
+          <div>
+            <span class="eyebrow">ANSWER REVIEW</span>
+            <h2>Detailed Examination Review</h2>
+          </div>
+          <button id="backToResultBtn" class="secondary-btn">Back to Results</button>
+        </div>
+        <div id="reviewList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 TMAX Construkt</span>
+      <span>Internal Assessment System</span>
+    </footer>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Submit Examination?</h3>
+      <p id="modalMessage">Please confirm that you want to submit your answers.</p>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" class="secondary-btn">Continue Exam</button>
+        <button id="confirmSubmitBtn" class="danger-btn">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
